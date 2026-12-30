@@ -7,11 +7,11 @@
       "name": "VD Palmeira dos Indios",
       "code": "1515",
       "members": [
-        { "name": "Jonathan", "slackId": "U07L4D3EWJW" },
-        { "name": "Yasmin Rocha", "slackId": "U08F8T8SMNE" },
-        { "name": "Maria Victória Araújo", "slackId": "U08EZUH7X1C" },
         { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
-        { "name": "Camilla Emanuelle", "slackId": "U0939HA46LW" }
+        { "name": "Jordelle", "slackId": "U088986S1L0" },
+        { "name": "Brenda Yasmin", "slackId": "U0CPZK23JTA" },
+        { "name": "Lays Vieira", "slackId": "U0AKHDX4G83" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -19,10 +19,10 @@
       "name": "VD Penedo",
       "code": "1048",
       "members": [
-        { "name": "Ana Clara", "slackId": "U08F9KK0AAG" },
-        { "name": "Carol Martér", "slackId": "U0A2PUWCUKS" },
         { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
-        { "name": "Rodrigo Augusto Teixeira Dos Santos", "slackId": "U0922F5KB7U" }
+        { "name": "Gessica", "slackId": "U09G04R3CNP" },
+        { "name": "Tayna", "slackId": "U0BG84EDWVC" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -31,8 +31,9 @@
       "code": "24668",
       "members": [
         { "name": "Maria Cicília Brito Veiga", "slackId": "U0AL2NDNH09" },
-        { "name": "Leidiane", "slackId": "U07KX76F7D4" },
-        { "name": "Kemilly", "slackId": "U087HDEARA9" }
+        { "name": "Keliany", "slackId": "U0C7UTGSL3T" },
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -42,8 +43,9 @@
       "members": [
         { "name": "Maryanna Trajano", "slackId": "U09ED214T6W" },
         { "name": "Kemilly", "slackId": "U087HDEARA9" },
-        { "name": "Leidiane", "slackId": "U07KX76F7D4" },
-        { "name": "Nayara Kimura", "slackId": "U0B1D2NM47M" }
+        { "name": "Nayara Kimura", "slackId": "U0B1D2NM47M" },
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -52,9 +54,9 @@
       "code": "24671",
       "members": [
         { "name": "Shayane Ferreira", "slackId": "U0AT1KKLWNS" },
-        { "name": "Josenildo Alves", "slackId": "U0ASY08QHTN" },
-        { "name": "Leidiane", "slackId": "U07KX76F7D4" },
-        { "name": "Eliene", "slackId": "U087P8JF97F" }
+        { "name": "Eliene", "slackId": "U087P8JF97F" },
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -64,7 +66,8 @@
       "members": [
         { "name": "Bruna Rayana", "slackId": "U08NLNHF29G" },
         { "name": "Taciane Pereira", "slackId": "U07L6EAUS75" },
-        { "name": "Leidiane", "slackId": "U07KX76F7D4" }
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -72,9 +75,10 @@
       "name": "Loja Penedo",
       "code": "24669",
       "members": [
-        { "name": "Deise Gislane", "slackId": "U092FQKNFPB" },
-        { "name": "Leidiane", "slackId": "U07KX76F7D4" },
-        { "name": "Taciane Pereira", "slackId": "U07L6EAUS75" }
+        { "name": "Taciane Pereira", "slackId": "U07L6EAUS75" },
+        { "name": "Mariane", "slackId": "U088B372R40" },
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     },
     {
@@ -82,8 +86,10 @@
       "name": "Loja Palmeira Sustentavel",
       "code": "24617",
       "members": [
-        { "name": "Kemilly", "slackId": "U087HDEARA9", "role": "gerente" },
-        { "name": "Eduarda Pereira", "slackId": "U0AKMS2LNEA", "role": "colaborador" }
+        { "name": "Eduarda Pereira", "slackId": "U0AKMS2LNEA", "role": "colaborador" },
+        { "name": "Keliany", "slackId": "U0C7UTGSL3T" },
+        { "name": "Rômulo", "slackId": "U07LSKN7SNL" },
+        { "name": "Ludmylla", "slackId": "U08H0PHPAMC" }
       ]
     }
   ]
