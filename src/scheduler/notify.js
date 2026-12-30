@@ -9,6 +9,22 @@ const { getAllUnits, getMemberSlackIds, getUnitById } = require('../config/units
 // no próximo ciclo; o ledger de notificações garante que não reenvia.
 const ALERT_DAYS = 7;
 
+// O Slack recusa mensagens com mais de 50 blocos. Cada item ocupa 1 bloco e o
+// cabeçalho/rodapé ocupam 5, então 45 seria o máximo; 40 deixa folga.
+const MAX_ITEMS_PER_MESSAGE = 40;
+
+// Divide os itens em lotes que cabem em uma mensagem, com os dados da parte
+// (número, total de partes e total de itens) para o cabeçalho.
+const splitIntoParts = (items) => {
+  const total = Math.ceil(items.length / MAX_ITEMS_PER_MESSAGE);
+  return Array.from({ length: total }, (_, i) => ({
+    items: items.slice(i * MAX_ITEMS_PER_MESSAGE, (i + 1) * MAX_ITEMS_PER_MESSAGE),
+    numero: i + 1,
+    total,
+    totalItens: items.length
+  }));
+};
+
 // Memória simples para evitar duplicação no mesmo ciclo de vida do processo
 const executionHistory = new Set();
 
@@ -78,25 +94,29 @@ const runNotificationJob = async (app) => {
         continue;
       }
 
-      let anySuccess = false;
-      for (const slackUserId of memberSlackIds) {
-        try {
-          await sendAlertsToMember(app, slackUserId, items, unidade);
-          anySuccess = true;
-          console.log(`Mensagem enviada para ${slackUserId} (unidade: ${unidade}) com ${items.length} itens.`);
-        } catch (err) {
-          console.error(`Falha ao enviar alertas para ${slackUserId}:`, err?.data?.error || err.message || err);
-        }
-      }
-
-      // Só marca como notificado se ALGUÉM recebeu. Se todos falharem, deixa para o próximo
-      // ciclo tentar de novo (não perde o alerta).
-      if (anySuccess) {
-        for (const item of items) {
+      // Cada parte é enviada e registrada separadamente: se uma falhar, só os itens dela
+      // são reenviados no próximo ciclo, sem repetir os que já chegaram.
+      for (const part of splitIntoParts(items)) {
+        let anySuccess = false;
+        for (const slackUserId of memberSlackIds) {
           try {
-            await addNotified({ sku: item.SKU, unidade, validade: item.VALIDADE });
+            await sendPartToMember(app, slackUserId, part, unidade);
+            anySuccess = true;
+            console.log(`Mensagem enviada para ${slackUserId} (unidade: ${unidade}, parte ${part.numero}/${part.total}) com ${part.items.length} itens.`);
           } catch (err) {
-            console.error(`Falha ao registrar notificação de ${item.SKU}/${unidade}:`, err.message);
+            console.error(`Falha ao enviar alertas para ${slackUserId}:`, err?.data?.error || err.message || err);
+          }
+        }
+
+        // Só marca como notificado se ALGUÉM recebeu. Se todos falharem, deixa para o próximo
+        // ciclo tentar de novo (não perde o alerta).
+        if (anySuccess) {
+          for (const item of part.items) {
+            try {
+              await addNotified({ sku: item.SKU, unidade, validade: item.VALIDADE });
+            } catch (err) {
+              console.error(`Falha ao registrar notificação de ${item.SKU}/${unidade}:`, err.message);
+            }
           }
         }
       }
@@ -110,11 +130,13 @@ const runNotificationJob = async (app) => {
   }
 };
 
-// Constroi o payload com botões "Trocar"
-const buildAlertPayload = (items, unidade) => {
+// Constroi o payload com botões "Trocar". `part` só é usado quando o alerta foi dividido.
+const buildAlertPayload = (items, unidade, part = null) => {
   const unit = getUnitById(unidade);
   const unitName = unit ? unit.name : unidade;
-  const textFallback = `⚠️ Lembrete: ${items.length} demonstrador(es) da ${unitName} vencem em 7 dias.`;
+  const totalItens = part ? part.totalItens : items.length;
+  const partLabel = part && part.total > 1 ? ` (parte ${part.numero} de ${part.total})` : '';
+  const textFallback = `⚠️ Lembrete: ${totalItens} demonstrador(es) da ${unitName} vencem em 7 dias.${partLabel}`;
 
   const blocks = [];
 
@@ -123,7 +145,7 @@ const buildAlertPayload = (items, unidade) => {
     type: 'section',
     text: {
       type: 'mrkdwn',
-      text: `:warning: *Lembrete de validade — faltam 7 dias*\n*Unidade:* ${unitName}\nForam encontrados *${items.length}* demonstrador(es) que vencem em 7 dias.`
+      text: `:warning: *Lembrete de validade — faltam 7 dias*${partLabel}\n*Unidade:* ${unitName}\nForam encontrados *${totalItens}* demonstrador(es) que vencem em 7 dias.`
     }
   });
   blocks.push({ type: 'divider' });
@@ -171,9 +193,16 @@ const buildAlertPayload = (items, unidade) => {
   return { text: textFallback, blocks };
 };
 
-// Envia DM para um membro específico
+// Envia todos os itens para um membro, em quantas mensagens forem necessárias
 const sendAlertsToMember = async (app, slackUserId, items, unidade) => {
-  const payload = buildAlertPayload(items, unidade);
+  for (const part of splitIntoParts(items)) {
+    await sendPartToMember(app, slackUserId, part, unidade);
+  }
+};
+
+// Envia uma parte (uma única mensagem) por DM para um membro específico
+const sendPartToMember = async (app, slackUserId, part, unidade) => {
+  const payload = buildAlertPayload(part.items, unidade, part);
 
   // Tenta postar diretamente
   try {
